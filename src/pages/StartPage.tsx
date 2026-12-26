@@ -37,19 +37,20 @@ const StartPage = () => {
     setIsLoading(true);
     try {
       // Create session in database
-      const { data, error } = await supabase
+      // The id is made here because browsers cannot read rows back from this table.
+      const sessionId = crypto.randomUUID();
+      const { error } = await supabase
         .from('sessions')
         .insert({
+          id: sessionId,
           nickname: nickname || null,
           class_code: classCode || null,
-        })
-        .select()
-        .single();
+        });
 
       if (error) throw error;
 
       // Update local state
-      setSessionId(data.id);
+      setSessionId(sessionId);
       setNickname(nickname);
       setClassCode(classCode);
       setCurrentStep('pre-survey');
