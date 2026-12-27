@@ -33,7 +33,7 @@ jobs:
       - name: 단위 테스트
         run: npm test
       - name: 빌드
-        run: npm run build
+        run: npm run build -- --base=/ethics-path-finder/
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
